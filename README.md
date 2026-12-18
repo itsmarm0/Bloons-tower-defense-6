@@ -1,22 +1,101 @@
-# C++ Tower Defense Prototype
+# C++ Tower Defense Game Prototype
 
-An academic C++17 and SFML project exploring real-time game programming through a grid-based tower-defense simulation. The project separates map handling, game state, enemy movement, wave scheduling, tower behaviour, projectile rendering and interface management into dedicated modules.
+A grid-based tower defense game prototype developed using C++17 and SFML, exploring real-time gameplay programming, pathfinding, object-oriented design, and modular game architecture.
 
-The repository contains the original academic fan-project implementation. This maintenance update improves its general-purpose C++ systems; it is not an official game or a reproduction distributed with proprietary game assets.
+Originally developed as a university project, the game was later revisited to improve its routing system, code organization, resource management, and reliability.
 
-## Technical features
+## Project Overview
 
-- Grid map loading with rectangular-grid validation and clear error messages
-- Breadth-first search (BFS) distance field for deterministic routing to the exit
-- Bounds-checked tower placement and consistent row/column coordinates
-- Timer-based movement, wave spawning and enemy interactions
-- Polymorphic tower implementations, targeting and visual projectiles
-- Centralized tower prices and cached interface textures
-- Automated, graphics-independent map tests
+The player places defensive towers across a grid-based map to prevent waves of enemies from reaching the exit.
 
-## Build and run
+The project focuses on implementing core tower defense mechanics while exploring how different gameplay systems interact within a real-time game environment.
 
-Requirements: a C++17 compiler, GNU Make, and compatible SFML **2.x** development headers and libraries (graphics, window, system and audio modules). The existing project uses the SFML 2 API; SFML 3 would require a separate migration.
+## Features
+
+- Grid-based map and tower placement system
+- Enemy pathfinding using Breadth-First Search (BFS)
+- Automated enemy wave spawning
+- Multiple tower implementations using polymorphism
+- Tower targeting and projectile rendering
+- Timer-based enemy movement and interactions
+- Currency, lives, and wave management
+- Interactive tower selection panel and HUD
+- Texture caching and centralized tower pricing
+- Automated map validation and pathfinding tests
+
+## Gameplay
+
+Enemies enter the map and follow a predefined network of paths toward the exit.
+
+The player selects towers from the side panel and places them on available grid cells. Towers target enemies automatically, while the interface displays available funds, remaining lives, and wave progression.
+
+### Controls
+
+| Input | Action |
+|---|---|
+| Left Mouse Button | Select and place towers |
+| Escape | Exit the game |
+
+Enemy waves begin automatically when the game starts.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| C++17 | Core game programming |
+| SFML 2.x | Graphics, rendering, input, and audio |
+| GNU Make | Build automation |
+| C++ Standard Library | Data structures, algorithms, and utility functions |
+| Breadth-First Search | Enemy pathfinding |
+
+## Technical Implementation
+
+The project is organized into dedicated modules responsible for map management, enemy movement, tower behaviour, wave scheduling, rendering, and interface management.
+
+### Pathfinding
+
+Enemy routing uses a Breadth-First Search (BFS) distance field to calculate shortest valid paths toward the exit.
+
+This replaces the original direction-based routing approach with a more predictable system that supports branching paths and detects unreachable destinations.
+
+### Tower System
+
+Towers are implemented using object-oriented programming and polymorphism, allowing different tower behaviours to share a common architecture.
+
+The system manages tower placement, targeting, projectile rendering, and pricing.
+
+### Map Management
+
+The map system loads and validates grid-based layouts, checks placement boundaries, and maintains consistent row and column coordinates.
+
+Maps use a simple character-based format:
+
+| Symbol | Description |
+|---|---|
+| `S` | Enemy entrance |
+| `F` | Exit |
+| `O` | Enemy path |
+| `-` | Buildable cell |
+
+### Resource Management
+
+Interface textures are cached to reduce unnecessary resource loading. Tower prices are centralized to simplify configuration and future gameplay balancing.
+
+### Game State and Interface
+
+Dedicated systems manage enemy waves, available funds, remaining lives, tower selection, and interface updates.
+
+## Getting Started
+
+### Requirements
+
+- C++17-compatible compiler
+- SFML 2.x
+- GNU Make
+
+The project uses the SFML 2 API and is not currently compatible with SFML 3 without migration.
+
+### Build and Run
 
 From the repository root:
 
@@ -25,36 +104,72 @@ make
 ./bin/tower_defense
 ```
 
-On Windows, use a compatible C++ toolchain and SFML 2.x library installation. The Makefile assumes a GNU-style build environment. Adjust include/library paths to match your installation if SFML is not on the compiler's default search path. Run from the repository root so relative asset paths resolve.
+Windows users will need a compatible C++ toolchain and SFML installation. Include and library paths may need to be adjusted depending on the local development environment.
 
-Select a tower from the side panel and click an empty buildable cell. Escape closes the game. The first wave begins automatically. The HUD shows available funds (labelled Score in the original interface), lives and wave progression.
+Run the executable from the repository root to ensure relative asset paths resolve correctly.
 
-## Run the tests
+## Repository Structure
 
-The map module uses only the C++ standard library, so these tests run **without SFML**:
+| Directory / File | Description |
+|---|---|
+| `include/` | Class interfaces and configuration |
+| `src/` | Gameplay systems, map logic, rendering, and UI |
+| `assets/` | Map files and visual resources |
+| `tests/map_tests.cpp` | Automated map and pathfinding tests |
+| `Makefile` | Build and test configuration |
+
+## Testing
+
+The project includes twelve automated test fixtures covering:
+
+- Shortest-path traversal
+- Branching paths
+- Rectangular map dimensions
+- Grid boundary validation
+- Invalid map configurations
+- Missing or duplicate entrance and exit markers
+- Unreachable destinations
+- Cross-platform line ending compatibility
+
+The map and pathfinding tests are independent of SFML and can be executed using:
 
 ```bash
 make test
 ```
 
-The twelve fixtures cover route traversal, branching paths, rectangular-map dimensions, bounds checking, Windows line endings, missing/duplicate start and finish markers, unrecognized cells, empty rows and unreachable exits. The existing repository map was also checked separately and successfully reached its exit.
+The updated map implementation was successfully tested using GCC 14, including validation of the existing game map.
 
-## Project layout
+## Development Highlights
 
-| Path | Purpose |
-|---|---|
-| `include/` | Class interfaces and configuration |
-| `src/` | Game, map, rendering, movement and UI implementations |
-| `assets/` | Existing map and visual resources |
-| `tests/map_tests.cpp` | Independent map validation and routing tests |
-| `Makefile` | Build and test targets |
+Revisiting this project provided an opportunity to improve the original implementation while maintaining its core gameplay mechanics.
 
-Map format: S = entrance, F = exit, O = route, - = buildable cell. Coordinates throughout map logic use (row, column). Incoming positions follow a shortest valid route to the exit, rather than the original direction-first heuristic.
+The main improvements focused on replacing heuristic enemy routing with BFS, strengthening map validation, improving coordinate consistency, organizing shared configuration, and introducing automated tests.
 
-## Maintenance notes
+The project demonstrates practical experience in C++ programming, object-oriented design, data structures, algorithms, debugging, and real-time game systems.
 
-The updated map code is verified with GCC 14 and the test suite passes. The full SFML graphical build and gameplay require testing on a computer with SFML 2.x installed. The rendering, movement and UI changes have been reviewed but not exercised in an actual SFML window for this update.
+## Current Status
 
-No new third-party graphics or audio are included. The previous background music is disabled by default. Review the provenance and permissions of the existing fonts, sprites, maps and music before redistributing them; use your own or appropriately licensed assets for an independent portfolio release.
+The map and pathfinding systems have been tested successfully. The updated graphical implementation requires further build and gameplay testing in an environment with SFML 2.x installed.
 
-Original academic project by Maryam Mohammadi.
+## Future Improvements
+
+- Additional tower types and upgrade systems
+- Expanded enemy behaviours
+- Improved wave progression and difficulty balancing
+- Sprite animations and visual effects
+- Interactive map editor
+- Improved menus and interface design
+- Expanded gameplay testing
+- Migration to SFML 3
+
+## Project Disclaimer
+
+This is an independent academic fan project created for educational purposes. It is not affiliated with or endorsed by any commercial game developer.
+
+Existing third-party assets should be reviewed for licensing and distribution permissions before any public release.
+
+## Author
+
+**Maryam Mohammadi**
+
+[GitHub](https://github.com/itsmarm0)
